@@ -1,5 +1,6 @@
 ---
 import "@/styles/bikin.css";
+import { env } from "cloudflare:workers";
 import Base from "@/layouts/Base.astro";
 import Builder from "@/gifts/Builder";
 import { GIFTS, isGiftId } from "@/gifts/catalog";
@@ -19,7 +20,12 @@ const buat = (Astro.url.searchParams.get("buat") ?? "").slice(0, LIMITS.nama);
         <p class="display judul">{gift.name}</p>
         <img src={gift.art} alt="" />
       </div>
-      <Builder gift={gift} buat={buat} client:load />
+      <Builder
+        gift={gift}
+        buat={buat}
+        uji={(env.MIDTRANS_ENV as string) !== "production"}
+        client:load
+      />
     </div>
   </main>
 </Base>

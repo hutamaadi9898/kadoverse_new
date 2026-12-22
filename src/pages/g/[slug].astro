@@ -3,9 +3,9 @@ import { env } from "cloudflare:workers";
 import Base from "@/layouts/Base.astro";
 import Player from "@/gifts/Player";
 import { isGiftId } from "@/gifts/catalog";
-import { findGift } from "@/db/client";
+import { findPaidGift } from "@/db/client";
 
-const kado = await findGift(env.DB, Astro.params.slug!);
+const kado = await findPaidGift(env.DB, Astro.params.slug!);
 if (!kado || !isGiftId(kado.giftId)) return Astro.rewrite("/404");
 Astro.response.headers.set("cache-control", "private, no-store");
 Astro.response.headers.set("referrer-policy", "no-referrer");

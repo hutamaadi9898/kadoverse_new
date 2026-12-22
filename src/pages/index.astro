@@ -1,8 +1,12 @@
 ---
+import { HARGA, rupiah } from "@/config/harga";
 import Base from "@/layouts/Base.astro";
 import { site } from "@/config/site";
 import { GIFT_LIST } from "@/gifts/catalog";
 import "@/styles/beranda.css";
+
+// Pembeli yang baru bikin kado bisa balik ke halaman link-nya.
+const terakhir = Astro.cookies.get("kado")?.value;
 
 const tanya = [
   {
@@ -12,6 +16,10 @@ const tanya = [
   {
     q: "Berapa lama bikinnya?",
     a: "Semenit juga jadi. Isiannya cuma nama dia, pesan, dan nama kamu. Kalau bingung nulis, ada contoh pesan yang tinggal diketuk.",
+  },
+  {
+    q: "Berapa harganya?",
+    a: `${rupiah(HARGA)} per kado, sekali bayar lewat Midtrans. Semua kado bisa dicoba gratis dulu, dan link-nya muncul begitu pembayaran masuk.`,
   },
   {
     q: "Siapa aja yang bisa lihat?",
@@ -27,10 +35,10 @@ const tanya = [
       <span class="text-cherry">.</span>
     </a>
     <a
-      href="#kado"
+      href={terakhir ? `/bayar/${encodeURIComponent(terakhir)}` : "#kado"}
       class="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4"
     >
-      Lihat kadonya
+      {terakhir ? "Kado terakhirku" : "Lihat kadonya"}
     </a>
   </header>
 
@@ -52,7 +60,7 @@ const tanya = [
         </label>
         <p class="hero-sub">
           Pilih satu dari lima, isi tiga kotak, kirim{" "}
-          <span class="whitespace-nowrap">link-nya</span>. Semenit jadi.
+          <span class="whitespace-nowrap">link-nya</span>. Semenit jadi, {rupiah(HARGA)} per kado.
         </p>
         <a class="tombol" href="#kado">
           Pilih kadonya

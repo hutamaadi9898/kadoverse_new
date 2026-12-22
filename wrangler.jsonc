@@ -7,6 +7,8 @@
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   "observability": { "enabled": true },
   "workers_dev": true,
+  // "production" = uang sungguhan. Secret MIDTRANS_SERVER_KEY harus dari mode yang sama.
+  "vars": { "MIDTRANS_ENV": "sandbox" },
   "d1_databases": [
     {
       "binding": "DB",

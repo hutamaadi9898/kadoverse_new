@@ -17,3 +17,12 @@
 2. `src/gifts/<id>/`: scene React (`SceneProps`), panggil `onSelesai` saat pesan sudah tampil. Daftarkan di `Player.tsx`.
 3. Aset: `design/aset/<grup>/` (prompt.txt + master PNG dari Codex `gpt-6-luna`, effort low, satu gambar per proses),
    lalu `python3 scripts/aset.py`. Suara disintesis di `src/lib/suara.ts`, tanpa berkas audio.
+
+## Pembayaran (Midtrans Snap, halaman bayar Midtrans)
+
+- Alur: `/bikin` → `POST /api/kado` → Snap → `/bayar/<order>` → link `/g/<slug>`. Link hanya aktif bila `status = lunas`.
+- `src/server/midtrans.ts` (API), `src/server/bayar.ts` (sesi & sinkron status). Keputusan lunas **selalu** dari Status
+  API, bukan webhook atau browser. Webhook (`/api/midtrans`) dikirim lewat header per transaksi, jadi setelan
+  notifikasi dashboard milik kadoverse.com lama tidak disentuh.
+- Harga: `src/config/harga.ts`. Mode: `MIDTRANS_ENV` di `wrangler.jsonc`. Secret: `MIDTRANS_SERVER_KEY`.
+- Tes lokal: jalankan `node scripts/midtrans-tiruan.mjs`, isi `.dev.vars` dari `.dev.vars.example`, lalu `pnpm dev`.

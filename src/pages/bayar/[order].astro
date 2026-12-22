@@ -1,0 +1,59 @@
+---
+import "@/styles/bikin.css";
+import { env } from "cloudflare:workers";
+import Base from "@/layouts/Base.astro";
+import Jadi from "@/gifts/Jadi";
+import { rupiah } from "@/config/harga";
+import { findOrder } from "@/db/client";
+import { GIFTS, isGiftId } from "@/gifts/catalog";
+import { sinkron } from "@/server/bayar";
+import { konfig } from "@/server/midtrans";
+
+let kado = await findOrder(env.DB, Astro.params.order!);
+if (!kado || !isGiftId(kado.giftId)) return Astro.rewrite("/404");
+const gift = GIFTS[kado.giftId];
+const k = konfig(env);
+if (k && kado.status !== "lunas")
+  kado = await sinkron(env, k, kado).catch((e) => {
+    console.error("[bayar] cek status gagal", e);
+    return kado!;
+  });
+Astro.response.headers.set("cache-control", "private, no-store");
+Astro.response.headers.set("referrer-policy", "no-referrer");
+const judul = { lunas: "Lunas", menunggu: "Menunggu pembayaran", batal: "Belum dibayar" }[
+  kado.status
+];
+---
+
+<Base title={`${judul} | Kadoverse`} noindex>
+  {kado.status === "menunggu" && <meta slot="head" http-equiv="refresh" content="6" />}
+  <main class="bikin" data-ground={gift.ground}>
+    <div class="bikin-dalam">
+      <div class="bikin-atas">
+        <a href="/">Kadoverse</a>
+        <p class="display judul">{gift.name}</p>
+        <img src={gift.art} alt="" />
+      </div>
+      {kado.status === "lunas" ? (
+        <Jadi link={`${Astro.url.origin}/g/${kado.slug}`} untuk={kado.untuk} client:load />
+      ) : (
+        <form class="jadi" method="post" action={`/api/bayar/${kado.order}`}>
+          <h1 class="display">
+            {kado.status === "menunggu" ? "Tinggal bayar" : "Waktu bayarnya habis"}
+          </h1>
+          <p>
+            {kado.status === "menunggu"
+              ? "Udah bayar? Tunggu di sini, link-nya muncul sendiri begitu pembayarannya masuk."
+              : "Tenang, isian kadomu masih ada. Tinggal bayar ulang."}
+          </p>
+          <button class="tombol">
+            {kado.status === "menunggu" ? "Lanjut bayar" : "Bayar ulang"} {rupiah(kado.harga)}
+          </button>
+          <p class="kecil">
+            Kado buat {kado.untuk}, dari {kado.dari}
+          </p>
+        </form>
+      )}
+    </div>
+  </main>
+</Base>

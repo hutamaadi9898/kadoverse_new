@@ -1,14 +1,24 @@
 import { useRef, useState, type SubmitEvent } from "react";
+import { HARGA, rupiah } from "@/config/harga";
 import type { GiftDef } from "./catalog";
 import { LIMITS } from "./schema";
 
-type Status =
-  | { tahap: "isi" | "kirim"; galat?: string; field?: string }
-  | { tahap: "jadi"; link: string; untuk: string };
+interface Status {
+  tahap: "isi" | "kirim";
+  galat?: string;
+  field?: string;
+}
 
-export default function Builder({ gift, buat }: { gift: GiftDef; buat: string }) {
+export default function Builder({
+  gift,
+  buat,
+  uji,
+}: {
+  gift: GiftDef;
+  buat: string;
+  uji: boolean;
+}) {
   const [status, setStatus] = useState<Status>({ tahap: "isi" });
-  const [disalin, setDisalin] = useState(false);
   const pesan = useRef<HTMLTextAreaElement>(null);
 
   const kirim = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -22,52 +32,17 @@ export default function Builder({ gift, buat }: { gift: GiftDef; buat: string })
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ giftId: gift.id, ...isi }),
       });
-      const data = (await res.json()) as { slug?: string; error?: string; field?: string };
-      if (!data.slug) {
+      const data = (await res.json()) as { bayar?: string; error?: string; field?: string };
+      if (!data.bayar) {
         setStatus({ tahap: "isi", galat: data.error, field: data.field });
         if (data.field) form.querySelector<HTMLElement>(`[name="${data.field}"]`)?.focus();
         return;
       }
-      setStatus({
-        tahap: "jadi",
-        link: `${location.origin}/g/${data.slug}`,
-        untuk: isi.untuk!.trim(),
-      });
-      scrollTo(0, 0);
+      location.assign(data.bayar);
     } catch {
       setStatus({ tahap: "isi", galat: "Koneksinya putus. Isianmu masih aman, coba lagi ya." });
     }
   };
-
-  if (status.tahap === "jadi") {
-    const salin = async () => {
-      try {
-        await navigator.clipboard.writeText(status.link);
-        setDisalin(true);
-      } catch {
-        prompt("Salin link ini:", status.link);
-      }
-    };
-    return (
-      <div className="jadi">
-        <h1 className="display">Jadi! Kirim ke {status.untuk}</h1>
-        <p className="jadi-link">{status.link}</p>
-        <a
-          className="tombol"
-          href={`https://wa.me/?text=${encodeURIComponent(`Ada kado buat ${status.untuk}, buka ya: ${status.link}`)}`}
-        >
-          Kirim lewat WhatsApp
-        </a>
-        <button type="button" className="tombol tombol-polos" onClick={salin}>
-          {disalin ? "Link tersalin" : "Salin link"}
-        </button>
-        <a className="tautan" href={status.link}>
-          Lihat kadonya
-        </a>
-        <p className="kecil">Simpan link-nya. Kadonya cuma bisa dibuka dari situ.</p>
-      </div>
-    );
-  }
 
   const salah = (f: string) => (status.field === f ? true : undefined);
   return (
@@ -127,8 +102,13 @@ export default function Builder({ gift, buat }: { gift: GiftDef; buat: string })
         {status.galat}
       </p>
       <button className="tombol" disabled={status.tahap === "kirim"}>
-        {status.tahap === "kirim" ? "Lagi dibungkus…" : "Bikin link-nya"}
+        {status.tahap === "kirim" ? "Lagi dibungkus…" : `Bayar ${rupiah(HARGA)}`}
       </button>
+      <p className="kecil">
+        {uji
+          ? "Mode uji coba: belum ada uang sungguhan yang ditagih."
+          : "Bayarnya lewat Midtrans. Link kadonya langsung muncul begitu lunas."}
+      </p>
     </form>
   );
 }
