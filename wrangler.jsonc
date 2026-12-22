@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "kadoverse-new-db",
-      "database_id": "14011483-4443-493f-9ef7-7b1478ccb884",
+      "database_id": "b3971a3f-f7d8-4449-a22e-8baf02c2ad55",
       "migrations_dir": "drizzle",
     },
   ],
