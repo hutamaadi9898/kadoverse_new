@@ -4,6 +4,7 @@ import { GIFTS } from "./catalog";
 import type { GiftData } from "./types";
 import "@/styles/player.css";
 
+const Rekam = lazy(() => import("@/rekam/Rekam"));
 const SCENES = {
   capit: lazy(() => import("./capit/Capit")),
   seblak: lazy(() => import("./seblak/Seblak")),
@@ -17,6 +18,8 @@ export default function Player({ demo = false, ...data }: GiftData & { demo?: bo
   const Scene = SCENES[data.giftId];
   const [putaran, setPutaran] = useState(0);
   const [selesai, setSelesai] = useState(false);
+  const [hasil, setHasil] = useState<string[]>([]);
+  const [rekam, setRekam] = useState(false);
   const senyap = useSyncExternalStore(suaraStore.subscribe, suaraStore.get, () => false);
 
   const mulai = () => {
@@ -42,7 +45,14 @@ export default function Player({ demo = false, ...data }: GiftData & { demo?: bo
           </div>
         ) : (
           <Suspense fallback={<p className="muat">Bentar, disiapin dulu…</p>}>
-            <Scene key={putaran} {...data} onSelesai={() => setSelesai(true)} />
+            <Scene
+              key={putaran}
+              {...data}
+              onSelesai={(h) => {
+                setHasil(h ?? []);
+                setSelesai(true);
+              }}
+            />
           </Suspense>
         )}
       </div>
@@ -78,20 +88,50 @@ export default function Player({ demo = false, ...data }: GiftData & { demo?: bo
         <div className="aksi">
           {demo ? (
             <a className="tombol" href={`/bikin/${gift.id}`}>
-              Bikin yang ini
+              Bikin ini
             </a>
           ) : (
             <a
               className="tombol"
               href={`https://wa.me/?text=${encodeURIComponent(`Kadonya udah aku buka, ${data.dari}! `)}`}
             >
-              Balas di WhatsApp
+              Balas
             </a>
           )}
-          <button type="button" className="tombol tombol-polos" onClick={mulai}>
-            Main lagi
+          <button
+            type="button"
+            className="tombol tombol-polos"
+            onClick={() => {
+              bukaSuara();
+              setRekam(true);
+            }}
+          >
+            Jadiin Story
+          </button>
+          <button
+            type="button"
+            className="tombol tombol-polos ulang"
+            aria-label="Main lagi"
+            onClick={mulai}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500M4.500 3.500V7.500h4" />
+            </svg>
           </button>
         </div>
+      )}
+      {rekam && (
+        <Suspense>
+          <Rekam {...data} hasil={hasil} onTutup={() => setRekam(false)} />
+        </Suspense>
       )}
     </main>
   );

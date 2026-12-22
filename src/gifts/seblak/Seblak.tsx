@@ -72,17 +72,20 @@ export default function Seblak({ onSelesai, ...data }: SceneProps) {
     );
   };
 
-  const sajikan = useCallback((el: HTMLDivElement) => {
-    sfx.hore();
-    getar([20, 40, 20]);
-    const c = gsap.context(() => {
-      gsap
-        .timeline({ onComplete: onSelesai })
-        .from(".mangkuk", { y: "70vh", rotation: -10, duration: 0.8, ease: "back.out(1.3)" })
-        .from(".alas", { yPercent: 115, duration: 0.7, ease: "power3.out" }, 0.45);
-    }, el);
-    return () => c.revert();
-  }, []);
+  const sajikan = useCallback(
+    (el: HTMLDivElement) => {
+      sfx.hore();
+      getar([20, 40, 20]);
+      const c = gsap.context(() => {
+        gsap
+          .timeline({ onComplete: () => onSelesai(isi.map((x) => x.t.id)) })
+          .from(".mangkuk", { y: "70vh", rotation: -10, duration: 0.8, ease: "back.out(1.3)" })
+          .from(".alas", { yPercent: 115, duration: 0.7, ease: "power3.out" }, 0.45);
+      }, el);
+      return () => c.revert();
+    },
+    [isi],
+  );
 
   if (tahap === "saji")
     return (

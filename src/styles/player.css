@@ -117,7 +117,7 @@
   max-width: 30rem;
   padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 1fr 3.5rem;
   gap: 0.6rem;
   animation: naik 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1.2s backwards;
 }
@@ -171,4 +171,99 @@
     padding-inline: 0.8rem;
     font-size: 0.95rem;
   }
+}
+
+.ulang {
+  padding: 0 !important;
+}
+.ulang svg {
+  width: 1.5rem;
+}
+
+.rekam {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #0b1246;
+  color: #fffaf0;
+}
+.rekam-dalam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 30rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem max(1.1rem, env(safe-area-inset-bottom));
+}
+.rekam :focus-visible {
+  outline-color: var(--butter);
+}
+.rekam-atas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: 800 1.7rem / 1 var(--font-display);
+  font-stretch: 75%;
+}
+.rekam-atas button {
+  min-height: 2.75rem;
+  padding: 0 0.2rem;
+  font: 700 1rem / 1 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rekam-layar {
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+.rekam-pesan {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.rekam-pesan input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--butter);
+}
+.rekam-aksi {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+  width: 100%;
+}
+.rekam .tombol:not(.tombol-polos) {
+  background: var(--butter);
+  color: var(--ink);
+}
+.rekam-info {
+  font-size: 0.95rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.rekam-jalan {
+  width: 100%;
+  height: 0.6rem;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.2);
+}
+.rekam-jalan::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--butter);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--maju, 0));
 }

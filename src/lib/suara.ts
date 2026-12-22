@@ -1,6 +1,8 @@
 /** Semua suara disintesis di browser: tidak ada berkas audio yang diunduh. */
 let ctx: AudioContext | undefined;
+/** Semua suara masuk ke sini; tombol senyap hanya memutus yang ke speaker, bukan yang ke rekaman. */
 let master: GainNode | undefined;
+let speaker: GainNode | undefined;
 let noise: AudioBuffer | undefined;
 let senyap = false;
 const listeners = new Set<() => void>();
@@ -10,8 +12,10 @@ export function bukaSuara() {
   if (!ctx) {
     ctx = new AudioContext();
     master = ctx.createGain();
-    master.gain.value = senyap ? 0 : 0.7;
-    master.connect(ctx.destination);
+    master.gain.value = 0.7;
+    speaker = ctx.createGain();
+    speaker.gain.value = senyap ? 0 : 1;
+    master.connect(speaker).connect(ctx.destination);
     noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = noise.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -27,10 +31,19 @@ export const suaraStore = {
   get: () => senyap,
   toggle() {
     senyap = !senyap;
-    if (master) master.gain.value = senyap ? 0 : 0.7;
+    if (speaker) speaker.gain.value = senyap ? 0 : 1;
     listeners.forEach((fn) => fn());
   },
 };
+
+/** Jalur suara untuk MediaRecorder. */
+export function jalurRekam() {
+  if (!ctx || !master) return undefined;
+  const m = master;
+  const tujuan = ctx.createMediaStreamDestination();
+  m.connect(tujuan);
+  return { trek: tujuan.stream.getAudioTracks(), lepas: () => m.disconnect(tujuan) };
+}
 
 function nada(
   freq: number,

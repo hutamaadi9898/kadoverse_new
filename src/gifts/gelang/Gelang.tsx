@@ -67,7 +67,7 @@ export default function Gelang({ onSelesai, ...data }: SceneProps) {
   const lingkarkan = useCallback((el: HTMLDivElement) => {
     const c = gsap.context(() => {
       gsap
-        .timeline({ onComplete: onSelesai })
+        .timeline({ onComplete: () => onSelesai() })
         .from(".cincin > .posisi", {
           x: 0,
           y: 0,

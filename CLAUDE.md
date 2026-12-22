@@ -26,3 +26,9 @@
   notifikasi dashboard milik kadoverse.com lama tidak disentuh.
 - Harga: `src/config/harga.ts`. Mode: `MIDTRANS_ENV` di `wrangler.jsonc`. Secret: `MIDTRANS_SERVER_KEY`.
 - Tes lokal: jalankan `node scripts/midtrans-tiruan.mjs`, isi `.dev.vars` dari `.dev.vars.example`, lalu `pnpm dev`.
+
+## Klip Story
+
+- `src/rekam/klip.ts` menggambar ulang tiap kado di kanvas 720×1280 (fungsi murni dari waktu), `rekam.ts` merekamnya
+  dengan MediaRecorder + suara, `Rekam.tsx` pratinjau dan `navigator.share`. Semua di perangkat, tidak ada unggahan.
+- Kado baru wajib punya klip di `KLIP`. Browser tanpa MP4 H.264 mendapat gambar PNG, bukan video.

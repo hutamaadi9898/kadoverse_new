@@ -104,21 +104,24 @@ export default function Capit({ onSelesai, ...data }: SceneProps) {
     }
   };
 
-  const munculkan = useCallback((el: HTMLDivElement) => {
-    const c = gsap.context(() => {
-      gsap
-        .timeline({ onComplete: onSelesai })
-        .from(".hadiah", { y: "-90vh", duration: 0.9, ease: "bounce.out" })
-        .call(() => (sfx.buk(), getar([30, 40, 60])), undefined, 0.33)
-        .call(() => sfx.hore(), undefined, 0.9)
-        .from(
-          ".label",
-          { rotation: -28, y: -60, opacity: 0, duration: 1.1, ease: "elastic.out(1, .45)" },
-          0.95,
-        );
-    }, el);
-    return () => c.revert();
-  }, []);
+  const munculkan = useCallback(
+    (el: HTMLDivElement) => {
+      const c = gsap.context(() => {
+        gsap
+          .timeline({ onComplete: () => onSelesai([dapat.id]) })
+          .from(".hadiah", { y: "-90vh", duration: 0.9, ease: "bounce.out" })
+          .call(() => (sfx.buk(), getar([30, 40, 60])), undefined, 0.33)
+          .call(() => sfx.hore(), undefined, 0.9)
+          .from(
+            ".label",
+            { rotation: -28, y: -60, opacity: 0, duration: 1.1, ease: "elastic.out(1, .45)" },
+            0.95,
+          );
+      }, el);
+      return () => c.revert();
+    },
+    [dapat],
+  );
 
   if (tahap === "dapat")
     return (

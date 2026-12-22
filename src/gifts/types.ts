@@ -7,6 +7,6 @@ export interface GiftData {
   pesan: string;
 }
 export interface SceneProps extends GiftData {
-  /** Dipanggil saat pesan sudah tampil penuh. */
-  onSelesai: () => void;
+  /** Dipanggil saat pesan sudah tampil penuh. `hasil`: boneka/topping pilihan penerima, ikut masuk ke klip Story. */
+  onSelesai: (hasil?: string[]) => void;
 }

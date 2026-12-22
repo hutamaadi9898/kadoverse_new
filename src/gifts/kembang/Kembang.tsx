@@ -89,7 +89,7 @@ export default function Kembang({ onSelesai, ...data }: SceneProps) {
 
   const tampilkan = useCallback((el: HTMLDivElement) => {
     sfx.hore();
-    const t = gsap.from(el, { opacity: 0, y: 30, duration: 1, onComplete: onSelesai });
+    const t = gsap.from(el, { opacity: 0, y: 30, duration: 1, onComplete: () => onSelesai() });
     return () => void t.kill();
   }, []);
 
