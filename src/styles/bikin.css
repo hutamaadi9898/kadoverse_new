@@ -1,0 +1,149 @@
+.bikin {
+  min-height: 100dvh;
+  padding: 0.9rem 1.25rem 2rem;
+  background: var(--bg);
+}
+.bikin[data-ground="cherry"] {
+  --bg: var(--cherry);
+}
+.bikin[data-ground="butter"] {
+  --bg: var(--butter);
+}
+.bikin[data-ground="sky"] {
+  --bg: var(--sky);
+}
+.bikin[data-ground="blush"] {
+  --bg: var(--blush);
+}
+.bikin[data-ground="ink"] {
+  --bg: #000b3f;
+}
+.bikin[data-ground="cherry"] .bikin-atas,
+.bikin[data-ground="ink"] .bikin-atas {
+  color: #fff8f0;
+}
+.bikin-dalam {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.bikin-atas {
+  position: relative;
+  min-height: 8.5rem;
+  padding-right: 9rem;
+}
+.bikin-atas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bikin-atas .judul {
+  font-size: 2.9rem;
+  line-height: 0.88;
+  margin-top: 0.3rem;
+}
+.bikin-atas img {
+  position: absolute;
+  right: 0;
+  bottom: -0.6rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  object-position: bottom;
+}
+.isian,
+.jadi {
+  position: relative;
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.3rem 1.15rem 1.15rem;
+  border-radius: 1.5rem;
+  background: var(--paper);
+}
+.isian label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.isian input,
+.isian textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid #8d95bf;
+  background: #fff;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.isian textarea {
+  resize: none;
+  field-sizing: content;
+  min-height: 8.4rem;
+}
+.isian :is(input, textarea)::placeholder {
+  color: #6a72a0;
+}
+.isian [aria-invalid] {
+  border-color: var(--cherry);
+}
+.contoh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.contoh button {
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  border-radius: 99px;
+  background: var(--sky);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.contoh button:active {
+  scale: 0.95;
+}
+.galat {
+  color: #b8141f;
+  font-weight: 600;
+}
+.galat:empty {
+  display: none;
+}
+.jadi {
+  text-align: center;
+  justify-items: stretch;
+}
+.jadi h1 {
+  font-size: 3rem;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+.jadi-link {
+  padding: 0.9rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  border: 1.5px dashed var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.tautan {
+  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jadi .tombol-polos {
+  border: 1.5px solid var(--ink);
+}
+.kecil {
+  font-size: 0.9rem;
+}

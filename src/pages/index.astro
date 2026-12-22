@@ -1,0 +1,173 @@
+---
+import Base from "@/layouts/Base.astro";
+import { site } from "@/config/site";
+import { GIFT_LIST } from "@/gifts/catalog";
+import "@/styles/beranda.css";
+
+const tanya = [
+  {
+    q: "Dia harus install aplikasi?",
+    a: "Nggak. Dia tinggal ketuk link-nya, kadonya langsung kebuka di browser HP.",
+  },
+  {
+    q: "Berapa lama bikinnya?",
+    a: "Semenit juga jadi. Isiannya cuma nama dia, pesan, dan nama kamu. Kalau bingung nulis, ada contoh pesan yang tinggal diketuk.",
+  },
+  {
+    q: "Siapa aja yang bisa lihat?",
+    a: "Siapa pun yang punya link-nya. Link-nya acak dan nggak muncul di Google, jadi kirim ke dia aja. Jangan tulis password atau data penting di pesannya.",
+  },
+];
+---
+
+<Base title="Kadoverse: kado digital yang dimainkan">
+  <header class="atas">
+    <a href="/" class="display text-[1.9rem] leading-none">
+      {site.name}
+      <span class="text-cherry">.</span>
+    </a>
+    <a
+      href="#kado"
+      class="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4"
+    >
+      Lihat kadonya
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-teks">
+        <h1 class="display hero-judul">Kado yang dimainin, buat</h1>
+        <p class="hero-manik" data-manik aria-hidden="true"></p>
+        <label class="hero-isi">
+          <span>Buat siapa?</span>
+          <input
+            data-nama
+            type="text"
+            maxlength="16"
+            autocomplete="off"
+            enterkeyhint="done"
+            placeholder="Tulis namanya"
+          />
+        </label>
+        <p class="hero-sub">
+          Pilih satu dari lima, isi tiga kotak, kirim{" "}
+          <span class="whitespace-nowrap">link-nya</span>. Semenit jadi.
+        </p>
+        <a class="tombol" href="#kado">
+          Pilih kadonya
+        </a>
+      </div>
+      <div class="hero-tumpuk" aria-hidden="true">
+        <img src="/kado/roket.webp" alt="" class="t-roket" />
+        <img src="/kado/payung.webp" alt="" class="t-payung" />
+        <img src="/kado/kapibara.webp" alt="" class="t-kapibara" fetchpriority="high" />
+        <img src="/kado/oren.webp" alt="" class="t-oren" />
+        <img src="/kado/mangkuk.webp" alt="" class="t-mangkuk" />
+      </div>
+    </section>
+
+    <section id="kado" aria-label="Lima kado">
+      {GIFT_LIST.map((g) => (
+        <article class="kado" data-ground={g.ground} data-id={g.id}>
+          <div class="kado-teks">
+            <h2 class="display">{g.name}</h2>
+            <p>{g.does}</p>
+            <div class="kado-aksi">
+              <a class="tombol" data-bikin href={`/bikin/${g.id}`}>
+                Bikin ini
+              </a>
+              <a class="tombol tombol-polos" href={`/coba/${g.id}`}>
+                Coba dulu
+              </a>
+            </div>
+          </div>
+          <div class="kado-seni" aria-hidden="true">
+            {g.id === "capit" &&
+              ["hiu", "kapibara", "komodo"].map((n) => (
+                <img src={`/kado/${n}.webp`} alt="" loading="lazy" />
+              ))}
+            {g.id === "seblak" &&
+              ["wajan", "telur", "ceker", "sawi", "bakso"].map((n) => (
+                <img src={`/kado/${n}.webp`} alt="" loading="lazy" class={`s-${n}`} />
+              ))}
+            {g.id === "kaca" && <span class="kaca-contoh">kangen</span>}
+            {g.id === "gelang" && (
+              <span class="gelang-contoh">
+                <img src="/kado/hati.webp" alt="" loading="lazy" />
+                {[..."BESTIE"].map((h) => (
+                  <span class="manik-h">{h}</span>
+                ))}
+                <img src="/kado/bunga.webp" alt="" loading="lazy" />
+              </span>
+            )}
+            {g.id === "kembang" && <img src="/kado/roket.webp" alt="" loading="lazy" />}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="tanya">
+      <h2 class="display">Yang sering ditanyain</h2>
+      <div>
+        {tanya.map((t) => (
+          <details>
+            <summary>{t.q}</summary>
+            <p>{t.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p class="display">
+      {site.name}
+      <span class="text-cherry">.</span>
+    </p>
+    <p>
+      Ada kendala? <a href={`mailto:${site.email}`}>{site.email}</a> atau{" "}
+      <a href={`https://instagram.com/${site.instagram}`}>Instagram</a>
+    </p>
+  </footer>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("[data-nama]")!;
+  const wadah = document.querySelector<HTMLElement>("[data-manik]")!;
+  const tautan = document.querySelectorAll<HTMLAnchorElement>("[data-bikin]");
+  const contoh = ["DIA", "BESTIE", "MAMA", "KAMU"];
+  let ke = 0;
+
+  const ronce = (teks: string) => {
+    const huruf = [...teks.toUpperCase()].filter((h) => h.trim());
+    wadah.style.setProperty("--n", String(Math.max(huruf.length, 5)));
+    // Manik yang hurufnya sama dibiarkan, jadi hanya manik baru yang jatuh.
+    huruf.forEach((h, i) => {
+      const ada = wadah.children[i];
+      if (ada?.textContent === h) return;
+      const m = document.createElement("span");
+      m.className = "manik-h jatuh";
+      m.textContent = h;
+      if (ada) ada.replaceWith(m);
+      else wadah.insertAdjacentElement("beforeend", m);
+    });
+    while (wadah.children.length > huruf.length) wadah.lastElementChild!.remove();
+  };
+  const pakai = () => {
+    const nama = input.value.trim();
+    ronce(nama || contoh[ke]!);
+    tautan.forEach((a) => {
+      a.search = nama ? `?buat=${encodeURIComponent(nama)}` : "";
+    });
+  };
+  pakai();
+  input.addEventListener("input", pakai);
+  input.addEventListener("keydown", (e) => e.key === "Enter" && input.blur());
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => {
+      if (input.value || document.activeElement === input || document.hidden) return;
+      ke = (ke + 1) % contoh.length;
+      ronce(contoh[ke]!);
+    }, 2600);
+</script>

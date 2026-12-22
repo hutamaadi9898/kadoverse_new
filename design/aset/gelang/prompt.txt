@@ -1,0 +1,7 @@
+- kubus.png (CUTOUT, square): one blank glossy white cube letter bead seen perfectly straight from the front, softly rounded corners, holes on left and right sides hidden, front face completely empty.
+- hati.png (CUTOUT, square): one translucent cherry red heart shaped plastic bead, front view.
+- bintang.png (CUTOUT, square): one opaque sunny yellow star shaped plastic pony bead, front view.
+- bunga.png (CUTOUT, square): one pink daisy flower shaped plastic bead with yellow centre, front view.
+- bulat.png (CUTOUT, square): one round glossy cobalt blue glass bead with a white swirl, front view.
+- senyum.png (CUTOUT, square): one round flat yellow smiley face bead, front view.
+- kain.png (NOT a cutout, opaque, portrait 2:3): straight top-down photograph of a plain soft baby-pink felt craft mat filling the entire frame edge to edge, very subtle felt fibre texture, a few tiny scattered seed beads only in the extreme corners, the centre completely empty, even light, no text.

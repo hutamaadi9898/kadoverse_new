@@ -1,0 +1,8 @@
+- wajan.png (CUTOUT, square): straight top-down view of a black round Indonesian wok (wajan) with two small loop handles left and right, filled with glossy bright red-orange spicy seblak broth with chilli oil droplets and small flecks of chopped kencur and chilli, no toppings; perfectly circular, wok fills the frame.
+- kerupuk.png (CUTOUT, square): top-down small heap of boiled soft orange and white Indonesian kerupuk crackers.
+- ceker.png (CUTOUT, square): top-down two braised chicken feet (ceker) glazed with red chilli sauce, appetising.
+- telur.png (CUTOUT, square): top-down one sunny side up egg with crispy edge.
+- bakso.png (CUTOUT, square): top-down three beef meatballs (bakso), one cut in half.
+- sosis.png (CUTOUT, square): top-down small pile of sliced red sausages cut in flower shape.
+- sawi.png (CUTOUT, square): top-down small bunch of fresh green sawi (choy sum) leaves.
+- mangkuk.png (CUTOUT, square): three-quarter view of an Indonesian white enamel-look ceramic bowl with a rooster painted on the side (mangkuk ayam jago), full of steaming red seblak with crackers, egg, meatballs and greens.

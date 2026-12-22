@@ -1,0 +1,88 @@
+.kaca {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(12 20 62 / 0.62), rgb(12 20 62 / 0.45) 60%, rgb(12 20 62 / 0.8)),
+    url("/kado/jendela.webp") center / cover;
+  color: #fff;
+}
+.kaca-pesan {
+  padding: 4.5rem 1.75rem 8rem;
+  align-self: center;
+}
+.kaca .pesan {
+  font-family: var(--font-hand);
+  font-weight: 600;
+}
+.kaca .pesan-isi {
+  font-size: 2.1rem;
+  line-height: 1.12;
+}
+.kaca .pesan[data-ukuran="l"] .pesan-isi {
+  font-size: 3.1rem;
+}
+.kaca .pesan[data-ukuran="s"] .pesan-isi {
+  font-size: 1.8rem;
+}
+.kaca .pesan-untuk,
+.kaca .pesan-dari {
+  font-size: 1.9rem;
+}
+.kaca .pesan-untuk {
+  color: var(--butter);
+}
+.embun {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background: #a9bdd6;
+  cursor: grab;
+}
+.embun[data-siap] {
+  background: none;
+}
+.embun[data-bersih] {
+  visibility: hidden;
+}
+.kaca-petunjuk {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 1rem max(1.5rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+  color: var(--ink);
+}
+.kaca-petunjuk p {
+  font: 800 1.6rem / 1 var(--font-display);
+  font-stretch: 75%;
+  background: var(--butter);
+  padding: 0.6rem 1rem 0.7rem;
+  border-radius: 0.6rem;
+}
+.kaca-petunjuk button {
+  pointer-events: auto;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.85);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.payung {
+  width: 8.5rem;
+  margin: 1rem -0.75rem 0 auto;
+}
+
+/* Selama namanya masih utuh di embun, pesannya belum ikut mengintip. */
+.kaca-pesan {
+  transition: opacity 0.5s;
+}
+.kaca-pesan[data-tahap="embun"] {
+  opacity: 0;
+}

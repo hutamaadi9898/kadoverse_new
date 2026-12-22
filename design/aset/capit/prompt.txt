@@ -1,0 +1,5 @@
+- kapibara.png (CUTOUT, square): plush toy capybara sitting facing camera, warm brown short fur, sleepy happy face, tiny yellow orange-fruit plush on its head.
+- oren.png (CUTOUT, square): plush toy chubby ginger tabby cat sitting facing camera, mischievous smug face, stubby paws.
+- komodo.png (CUTOUT, square): plush toy baby komodo dragon sitting facing camera, soft moss green corduroy, small pink tongue out, rounded belly.
+- tahu.png (CUTOUT, square): plush toy of a round golden-brown fried tofu ball with tiny arms and legs, embroidered happy face.
+- hiu.png (CUTOUT, square): plush toy baby shark sitting upright facing camera, light sky blue with white belly, embroidered smile, pink cheeks.

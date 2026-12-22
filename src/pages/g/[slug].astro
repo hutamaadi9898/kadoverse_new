@@ -1,0 +1,20 @@
+---
+import { env } from "cloudflare:workers";
+import Base from "@/layouts/Base.astro";
+import Player from "@/gifts/Player";
+import { isGiftId } from "@/gifts/catalog";
+import { findGift } from "@/db/client";
+
+const kado = await findGift(env.DB, Astro.params.slug!);
+if (!kado || !isGiftId(kado.giftId)) return Astro.rewrite("/404");
+Astro.response.headers.set("cache-control", "private, no-store");
+Astro.response.headers.set("referrer-policy", "no-referrer");
+---
+
+<Base
+  title={`Ada kado buat ${kado.untuk}`}
+  description={`Dari ${kado.dari}. Ketuk buat buka.`}
+  noindex
+>
+  <Player giftId={kado.giftId} untuk={kado.untuk} dari={kado.dari} pesan={kado.pesan} client:load />
+</Base>

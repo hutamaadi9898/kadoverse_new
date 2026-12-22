@@ -1,0 +1,171 @@
+.capit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4.25rem 1rem max(1rem, env(safe-area-inset-bottom));
+  gap: 0.9rem;
+}
+.papan {
+  font: 800 clamp(1.7rem, 8vw, 2.4rem) / 1 var(--font-display);
+  font-stretch: 75%;
+  text-align: center;
+  color: var(--butter);
+  text-wrap: balance;
+}
+.mesin {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  border-radius: 1.6rem;
+  padding: 0.7rem;
+}
+.mesin-kaca {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(var(--sky) 62%, #93b6e2);
+}
+.rel {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.8rem;
+  background: #5d668f;
+}
+.boneka {
+  position: absolute;
+  width: 40%;
+  max-width: 11rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: bottom;
+  translate: -50% 0;
+  z-index: 2;
+}
+.boneka-belakang {
+  bottom: 15%;
+  z-index: 1;
+  filter: brightness(0.72) saturate(0.9);
+}
+.lengan {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 8rem;
+  margin-left: -4rem;
+  z-index: 4;
+  will-change: transform;
+}
+.lengan svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.jari path {
+  fill: none;
+  stroke: #46508a;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kepala {
+  fill: var(--cherry);
+  stroke: #5d668f;
+  stroke-width: 3;
+}
+.kilap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 12%,
+    rgb(255 255 255 / 0.28) 12.5% 20%,
+    transparent 20.5% 24%,
+    rgb(255 255 255 / 0.18) 24.5% 27%,
+    transparent 27.5%
+  );
+}
+.mesin-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0.5rem 0.5rem;
+}
+.capit-tombol {
+  flex: 1;
+  min-height: 4.5rem;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  font: 800 2rem / 1 var(--font-display);
+  font-stretch: 75%;
+  box-shadow: 0 0.5rem 0 #b98f12;
+  transition:
+    translate 0.08s,
+    box-shadow 0.08s,
+    opacity 0.2s;
+}
+.capit-tombol:active,
+.capit-tombol:disabled {
+  translate: 0 0.4rem;
+  box-shadow: 0 0.1rem 0 #b98f12;
+}
+.capit-tombol:disabled {
+  opacity: 0.75;
+}
+.lubang {
+  width: 5.5rem;
+  height: 4.5rem;
+  border-radius: 0.8rem;
+  background: #0f174d;
+  border: 0.3rem solid #5d668f;
+}
+.capit-hasil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 100%;
+  padding: 4rem 1.25rem 6.5rem;
+}
+.hadiah {
+  width: min(62vw, 32dvh, 17rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+  z-index: 2;
+}
+.label {
+  position: relative;
+  width: 100%;
+  margin-top: -0.6rem;
+  padding: 2.6rem 1.4rem 1.4rem;
+  background: #ddbd98;
+  color: #33210f;
+  transform-origin: 50% 0;
+  rotate: -1.5deg;
+  clip-path: polygon(14% 0, 86% 0, 100% 3rem, 100% 100%, 0 100%, 0 3rem);
+}
+.label::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 1rem;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--cherry);
+  box-shadow: 0 0 0 0.3rem #a97c4f;
+}
+
+.boneka-belakang[data-baris="2"] {
+  bottom: 31%;
+  z-index: 0;
+  filter: brightness(0.5) saturate(0.8);
+}

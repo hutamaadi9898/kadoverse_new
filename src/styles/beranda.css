@@ -1,0 +1,431 @@
+html {
+  scroll-behavior: smooth;
+}
+.atas {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--butter);
+}
+.hero-teks {
+  position: relative;
+  z-index: 2;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.25rem 0;
+}
+.hero-judul {
+  font-size: clamp(3.7rem, 18.5vw, 8.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  max-width: 5.6em;
+}
+.hero-manik {
+  --m: min(4.4rem, calc((100vw - 2.5rem) / var(--n, 5)));
+  position: relative;
+  display: flex;
+  height: var(--m);
+  margin: 1rem 0 1.1rem;
+}
+.hero-manik::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: var(--cherry);
+}
+.manik-h {
+  position: relative;
+  flex: none;
+  width: var(--m);
+  height: var(--m);
+  display: grid;
+  place-items: center;
+  background: url("/kado/kubus.webp") center / 100% 100%;
+  font: 800 calc(var(--m) * 0.58) / 1 var(--font-display);
+  color: var(--ink);
+  filter: drop-shadow(0 0.2rem 0.15rem rgb(100 70 0 / 0.3));
+}
+.jatuh {
+  animation: jatuh 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes jatuh {
+  from {
+    transform: translateY(-3rem) rotate(-35deg);
+    opacity: 0;
+  }
+}
+.hero-isi {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 24rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.2rem;
+  border-radius: 99px;
+  background: #fffdf8;
+  font-weight: 700;
+}
+.hero-isi:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.hero-isi span {
+  flex: none;
+}
+.hero-isi input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  outline: none;
+}
+.hero-isi input::placeholder {
+  color: rgb(30 42 120 / 0.7);
+}
+.hero-sub {
+  margin: 0.9rem 0 1.1rem;
+  max-width: 24rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.hero-tumpuk {
+  position: relative;
+  height: 84vw;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+.hero-tumpuk img {
+  position: absolute;
+}
+.t-roket {
+  height: 105%;
+  right: 12%;
+  bottom: -30%;
+  rotate: 16deg;
+}
+.t-payung {
+  width: 50%;
+  left: -9%;
+  bottom: 36%;
+  rotate: -14deg;
+}
+.t-kapibara {
+  width: 50%;
+  left: 24%;
+  bottom: 3%;
+}
+.t-oren {
+  width: 40%;
+  left: -7%;
+  bottom: -7%;
+}
+.t-mangkuk {
+  width: 50%;
+  right: -6%;
+  bottom: -9%;
+}
+
+.kado {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: space-between;
+  min-height: 38rem;
+  padding: 2.5rem 1.25rem 0;
+}
+.kado[data-ground="cherry"] {
+  background: var(--cherry);
+  color: #fff8f0;
+}
+.kado[data-ground="butter"] {
+  background: var(--butter);
+}
+.kado[data-ground="sky"] {
+  background:
+    linear-gradient(rgb(20 32 90 / 0.35), rgb(20 32 90 / 0.15)),
+    url("/kado/jendela.webp") center / cover;
+  color: #fff;
+}
+.kado[data-ground="blush"] {
+  background: var(--blush);
+}
+.kado[data-ground="ink"] {
+  background: #000b3f url("/kado/kampung.webp") bottom / cover;
+  color: #fffaf0;
+}
+.kado :focus-visible {
+  outline-color: currentColor;
+}
+.kado[data-ground="cherry"] .tombol:not(.tombol-polos),
+.kado[data-ground="ink"] .tombol:not(.tombol-polos),
+.kado[data-ground="sky"] .tombol:not(.tombol-polos) {
+  background: var(--butter);
+  color: var(--ink);
+}
+.kado-teks {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 77.5rem;
+  margin: 0 auto;
+}
+.kado h2 {
+  font-size: clamp(3.4rem, 17vw, 7.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  max-width: 5em;
+}
+.kado-teks p {
+  margin: 0.9rem 0 1.2rem;
+  max-width: 21rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.kado-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.kado-seni {
+  position: relative;
+  align-self: end;
+  height: 17rem;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+[data-id="capit"] .kado-seni {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+[data-id="capit"] .kado-seni img {
+  width: 44%;
+  margin: 0 -4%;
+  translate: 0 5%;
+}
+[data-id="capit"] .kado-seni img:nth-child(2) {
+  z-index: 1;
+  width: 50%;
+}
+[data-id="seblak"] .kado-seni img {
+  position: absolute;
+}
+.s-wajan {
+  width: 100%;
+  left: 0;
+  top: 0.5rem;
+}
+.s-telur {
+  width: 32%;
+  left: 24%;
+  top: 4rem;
+}
+.s-ceker {
+  width: 32%;
+  left: 51%;
+  top: 5.5rem;
+}
+.s-bakso {
+  width: 28%;
+  left: 25%;
+  top: 11rem;
+}
+.s-sawi {
+  width: 30%;
+  right: -2%;
+  top: -1.5rem;
+  rotate: 24deg;
+}
+.kaca-contoh {
+  position: absolute;
+  inset: 0 -4rem;
+  display: grid;
+  place-items: center;
+  background: rgb(214 226 240 / 0.55);
+  backdrop-filter: blur(6px);
+  color: rgb(20 34 92 / 0.85);
+  font: 700 6.5rem / 1 var(--font-hand);
+  mask: linear-gradient(transparent, #000 25%);
+}
+.kaca-contoh {
+  inset-inline: -50vw;
+}
+.gelang-contoh {
+  --m: min(3.7rem, 11.5vw);
+  position: absolute;
+  inset: 0 -50vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  rotate: -7deg;
+}
+.gelang-contoh::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  background: var(--cherry);
+}
+.gelang-contoh img {
+  position: relative;
+  width: var(--m);
+}
+[data-id="kembang"] .kado-seni {
+  height: 19rem;
+}
+[data-id="kembang"] .kado-seni img {
+  position: absolute;
+  height: 118%;
+  right: 14%;
+  bottom: -22%;
+  rotate: 9deg;
+}
+
+.tanya {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.tanya h2 {
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  line-height: 0.9;
+}
+.tanya details {
+  border-bottom: 1.5px solid var(--ink);
+}
+.tanya summary {
+  cursor: pointer;
+  padding: 1.1rem 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.tanya details p {
+  padding-bottom: 1.2rem;
+  max-width: 38rem;
+  line-height: 1.5;
+}
+.kaki {
+  background: var(--sky);
+  padding: 2.5rem 1.25rem;
+  line-height: 1.6;
+}
+.kaki > * {
+  max-width: 77.5rem;
+  margin-inline: auto;
+}
+.kaki .display {
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.kaki a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    min-height: min(50rem, 100vh);
+  }
+  .hero-teks {
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+  .hero-manik {
+    --m: min(5.6rem, calc(36rem / var(--n, 5)));
+  }
+  .hero-tumpuk {
+    position: absolute;
+    right: max(1rem, calc(50% - 40rem));
+    bottom: 0;
+    width: 44%;
+    height: min(40rem, 78%);
+    margin: 0;
+  }
+  .kado {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    align-content: stretch;
+    min-height: 33rem;
+    padding: 0 max(1.25rem, calc(50% - 38.75rem));
+  }
+  .kado:nth-child(even) .kado-teks {
+    order: 2;
+  }
+  .kado-seni {
+    height: 100%;
+    min-height: 33rem;
+  }
+  .kado[data-id="seblak"] .s-wajan {
+    top: 2rem;
+  }
+  .s-telur {
+    top: 7rem;
+  }
+  .s-ceker {
+    top: 11rem;
+  }
+  .s-bakso {
+    top: 17rem;
+  }
+  .s-sawi {
+    top: 0;
+  }
+  .kaca-contoh {
+    inset: 0;
+    mask: none;
+  }
+  .gelang-contoh {
+    inset-inline: -30rem -8rem;
+  }
+  [data-id="gelang"] .kado-seni {
+    z-index: 0;
+  }
+  .gelang-contoh {
+    inset: 0;
+  }
+  .tanya {
+    grid-template-columns: 1fr 1.4fr;
+    padding-block: 6rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .kado[data-ground="ink"] {
+    background-position: 50% 76%;
+  }
+  .kaca-contoh {
+    right: -50vw;
+    padding-right: 50vw;
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero-manik {
+    width: fit-content;
+  }
+  .hero-manik::before {
+    right: -3rem;
+  }
+}

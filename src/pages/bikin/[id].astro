@@ -1,0 +1,25 @@
+---
+import "@/styles/bikin.css";
+import Base from "@/layouts/Base.astro";
+import Builder from "@/gifts/Builder";
+import { GIFTS, isGiftId } from "@/gifts/catalog";
+import { LIMITS } from "@/gifts/schema";
+
+const { id } = Astro.params;
+if (!isGiftId(id)) return Astro.redirect("/#kado");
+const gift = GIFTS[id];
+const buat = (Astro.url.searchParams.get("buat") ?? "").slice(0, LIMITS.nama);
+---
+
+<Base title={`Bikin ${gift.name} | Kadoverse`} description={gift.does}>
+  <main class="bikin" data-ground={gift.ground}>
+    <div class="bikin-dalam">
+      <div class="bikin-atas">
+        <a href="/#kado">Ganti kado</a>
+        <p class="display judul">{gift.name}</p>
+        <img src={gift.art} alt="" />
+      </div>
+      <Builder gift={gift} buat={buat} client:load />
+    </div>
+  </main>
+</Base>

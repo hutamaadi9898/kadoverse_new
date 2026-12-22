@@ -1,0 +1,95 @@
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource-variable/caveat";
+
+/* Palet Kadoverse (sama dengan situs lama): kertas struk × tinta pulpen. */
+:root {
+  --paper: #f6f5f1;
+  --paper-2: #eceae3;
+  --ink: #1e2a78;
+  --cherry: #d81e2c;
+  --butter: #f5cd47;
+  --blush: #ff9ec4;
+  --sky: #b9d2f0;
+  --kardus: #c9a27a;
+}
+@theme inline {
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-cherry: var(--cherry);
+  --color-butter: var(--butter);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-kardus: var(--kardus);
+}
+:root {
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--blush);
+    color: var(--ink);
+  }
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@layer components {
+  .tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    background: var(--cherry);
+    color: #fff8f0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition:
+      scale 0.12s,
+      opacity 0.2s;
+  }
+  .tombol:active {
+    scale: 0.96;
+  }
+  .tombol:disabled {
+    opacity: 0.45;
+  }
+  .tombol-polos {
+    background: #fffdf8;
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,13 @@
+---
+import Base from "@/layouts/Base.astro";
+import Player from "@/gifts/Player";
+import { GIFTS, isGiftId } from "@/gifts/catalog";
+
+const { id } = Astro.params;
+if (!isGiftId(id)) return Astro.redirect("/#kado");
+const gift = GIFTS[id];
+---
+
+<Base title={`Coba ${gift.name} | Kadoverse`} description={gift.does}>
+  <Player giftId={id} untuk="Nadia" dari="Raka" pesan={gift.presets[0]!.text} demo client:load />
+</Base>
